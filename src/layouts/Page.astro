@@ -43,6 +43,7 @@ const current = (section: string) => (path.startsWith(section) ? 'true' : undefi
       <nav aria-label="Main">
         <a href="/#articles">Articles</a>
         {series.map((item) => <a href={item.url} aria-current={current(item.url)}>{item.title.split(',')[0]}</a>)}
+        <a href="/#infographics">Infographics</a>
         <a href="/digest/" aria-current={current('/digest/')}>Digest</a>
       </nav>
     </header>
