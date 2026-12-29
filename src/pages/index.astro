@@ -1,5 +1,6 @@
 ---
 import DigestCalendar from '../components/DigestCalendar.astro';
+import Routes from '../components/Routes.astro';
 import Page from '../layouts/Page.astro';
 import { articleUrl, digestLinks, digestName, digestUrl, folderOf, getArticles, getDigests, getSeries, monthYear, partTitle, readingMinutes, titleOf } from '../lib/content';
 import { getInfographics } from '../lib/infographics.mjs';
@@ -11,13 +12,23 @@ const digests = await getDigests();
 const infographics = getInfographics();
 const latest = digests.slice(0, 3);
 const older = digests.slice(3);
+// "December 2026" is "Dec 2026", so that a note fits one line on a phone.
+const short = (month: string) => month.replace(/\p{L}{4,}/gu, (name) => name.slice(0, 3));
+const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
+const routes = [
+  { href: '#articles', name: 'Articles', note: `${plural(articles.length, 'article')}, latest ${short(monthYear(articles[0].data.date))}`, color: '--blue-line' },
+  ...series.map((item) => ({ href: `#${item.folder}`, name: item.title.split(',')[0], note: `A series in ${plural(item.parts.length, 'part')}`, color: '--orange-line' })),
+  ...(infographics.length > 0 ? [{ href: '#infographics', name: 'Infographics', note: plural(infographics.length, 'picture'), color: '--green-line' }] : []),
+  { href: '#digest', name: 'Integration Digest', note: `${plural(digests.length, 'issue')}, latest ${short(digestName(latest[0]))}`, color: '--ink' },
+];
 const description = 'Articles by Stanislav Deviatov on integration architecture, MCP and AI-assisted development, and the monthly Integration Digest.';
 ---
 
 <Page title="Stanislav Deviatov: articles on integration architecture" description={description}>
   <section class="intro">
-    <h1>Articles on integration architecture, MCP and AI-assisted development</h1>
+    <h1>Articles on integration architecture, MCP and <span class="whole">AI-assisted</span> development</h1>
   </section>
+  <Routes routes={routes} />
 
   <section class="group" id="articles">
     <h2>Articles</h2>
@@ -41,7 +52,7 @@ const description = 'Articles by Stanislav Deviatov on integration architecture,
 
   {
     series.map((item) => (
-      <section class="group" id={item.folder}>
+      <section class="group series" id={item.folder}>
         <h2><a href={item.url}>{item.title}</a></h2>
         <p class="about">{item.intro}</p>
         <ol class="list compact">
@@ -58,7 +69,7 @@ const description = 'Articles by Stanislav Deviatov on integration architecture,
 
   {
     infographics.length > 0 && (
-      <section class="group" id="infographics">
+      <section class="group pictures" id="infographics">
         <h2>Infographics</h2>
         <ul class="list">
           {infographics.map((item) => (
@@ -77,7 +88,7 @@ const description = 'Articles by Stanislav Deviatov on integration architecture,
     )
   }
 
-  <section class="group" id="digest">
+  <section class="group issues" id="digest">
     <h2><a href="/digest/">Integration Digest</a></h2>
     <p class="about">News on API management, iPaaS, ESB, integration frameworks and message brokers.</p>
     <ul class="list compact">

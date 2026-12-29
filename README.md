@@ -20,6 +20,7 @@ If a build fails, the previous version stays online. To publish by hand, run `De
 | `infographics/mcp-version-history.html` | `/infographics/mcp-version-history/` |
 
 - The groups on the home page are the folders. A new folder with a `README.md` becomes a new series: its heading is the title and its first paragraph is the introduction.
+- Each group has a route line in its own colour. In the menu, a series loses the word "Integration" and everything after the first comma, so that the menu fits one line on a phone.
 - An article needs `title`, `description` and `date` (`Nov-2026`) in its front matter. A wrong date stops the build.
 - Links to the LinkedIn version of an article lead to its page on this site. The addresses come from `published-at`.
 - An infographic is a complete HTML page and is published as it is. It needs a `<title>` and the meta tags `description` and `date` (`Dec-2026`). A file without them is left out.

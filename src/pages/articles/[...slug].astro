@@ -46,6 +46,8 @@ const part = (offset: number) => {
       headings={rendered.headings}
       publishedAt={article.data['published-at']}
       parent={series && { href: series.url, label: `${series.title}, part ${index + 1} of ${series.parts.length}` }}
+      parts={index >= 0 ? series!.parts.map((item) => ({ href: articleUrl(item), label: partTitle(item) })) : undefined}
+      position={index}
       previous={part(-1)}
       next={part(1)}
     >
@@ -57,7 +59,7 @@ const part = (offset: number) => {
         <h1>{series!.title}</h1>
         <p>{series!.intro}</p>
       </section>
-      <ol class="list parts">
+      <ol class="list series">
         {series!.parts.map((item, position) => (
           <li>
             <p class="when">
