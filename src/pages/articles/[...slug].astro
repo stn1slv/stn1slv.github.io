@@ -1,0 +1,76 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Reading from '../../layouts/Reading.astro';
+import { articleUrl, folderOf, getArticles, getSeries, monthYear, partTitle, readingMinutes, titleOf, type Article, type Series } from '../../lib/content';
+
+type Props = { article: Article; series?: Series } | { article?: undefined; series: Series };
+
+export async function getStaticPaths() {
+  const series = await getSeries();
+  const slug = (url: string) => url.replace(/^\/articles\/|\/$/g, '');
+  const pages = [
+    ...(await getArticles()).map((article) => ({
+      params: { slug: slug(articleUrl(article)) },
+      props: { article, series: series.find((item) => item.folder === folderOf(article)) },
+    })),
+    ...series.map((item) => ({ params: { slug: slug(item.url) }, props: { series: item } })),
+  ];
+  // Two files that differ only by date would share one address.
+  const slugs = pages.map((page) => page.params.slug);
+  const repeated = slugs.find((value, index) => slugs.indexOf(value) !== index);
+  if (repeated) throw new Error(`More than one article has the address /articles/${repeated}/. Rename one of the files.`);
+  return pages;
+}
+
+const { article, series } = Astro.props as Props;
+const rendered = article && (await render(article));
+const Content = rendered?.Content;
+
+const index = article && series ? series.parts.findIndex((item) => item.id === article.id) : -1;
+const part = (offset: number) => {
+  const found = index >= 0 ? series!.parts[index + offset] : undefined;
+  return found && { href: articleUrl(found), label: partTitle(found) };
+};
+---
+
+{
+  article && Content ? (
+    <Reading
+      title={index >= 0 ? partTitle(article) : titleOf(article)}
+      seoTitle={article.data['seo-title'] ?? titleOf(article)}
+      description={article.data['seo-description'] ?? article.data.description}
+      summary={article.data.description}
+      meta={`${monthYear(article.data.date)}, ${readingMinutes(article.body)} min read`}
+      lang={article.data.language}
+      headings={rendered.headings}
+      publishedAt={article.data['published-at']}
+      parent={series && { href: series.url, label: `${series.title}, part ${index + 1} of ${series.parts.length}` }}
+      previous={part(-1)}
+      next={part(1)}
+    >
+      <Content />
+    </Reading>
+  ) : (
+    <Page title={series!.title} description={series!.intro}>
+      <section class="intro">
+        <h1>{series!.title}</h1>
+        <p>{series!.intro}</p>
+      </section>
+      <ol class="list parts">
+        {series!.parts.map((item, position) => (
+          <li>
+            <p class="when">
+              <span>Part {position + 1}</span>
+              <span>{readingMinutes(item.body)} min</span>
+            </p>
+            <div>
+              <h2><a href={articleUrl(item)}>{partTitle(item)}</a></h2>
+              <p>{item.data.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Page>
+  )
+}

@@ -1,0 +1,63 @@
+---
+import type { MarkdownHeading } from 'astro';
+import Page from './Page.astro';
+
+interface Link {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  seoTitle?: string;
+  description: string;
+  summary?: string;
+  meta: string;
+  lang: string;
+  headings: MarkdownHeading[];
+  publishedAt?: string;
+  parent?: Link;
+  previous?: Link;
+  next?: Link;
+  kind?: string;
+}
+
+const { title, seoTitle, description, summary, meta, lang, headings, publishedAt, parent, previous, next, kind } = Astro.props;
+const contents = headings.filter((heading) => heading.depth === 2);
+const place = publishedAt?.includes('linkedin.com') ? 'LinkedIn' : 'WeAreCommunity';
+---
+
+<Page title={seoTitle ?? title} description={description} lang={lang} type="article">
+  <div class="reading">
+    <article class={kind}>
+      <header>
+        {parent && <p class="parent"><a href={parent.href}>{parent.label}</a></p>}
+        <h1>{title}</h1>
+        {summary && <p class="summary">{summary}</p>}
+        <p class="meta">
+          {meta}
+          {publishedAt && <a href={publishedAt}>Also on {place}</a>}
+        </p>
+      </header>
+      <div class="prose"><slot /></div>
+      {
+        (previous || next) && (
+          <nav class="turn" aria-label="Previous and next">
+            {previous && <a href={previous.href} rel="prev"><span>Previous</span>{previous.label}</a>}
+            {next && <a class="next" href={next.href} rel="next"><span>Next</span>{next.label}</a>}
+          </nav>
+        )
+      }
+    </article>
+    {
+      contents.length > 1 && (
+        <nav class="contents" aria-label="On this page">
+          <p>On this page</p>
+          <ul>
+            {contents.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</Page>

@@ -1,0 +1,127 @@
+/* Blue and warm grey come from the diagrams in the articles. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #15171a);
+  --ink: light-dark(#1b1d1f, #e4e5e3);
+  --soft: light-dark(#5c605f, #a3a7a5);
+  --line: light-dark(#dcdad4, #34373a);
+  --fill: light-dark(#f4f3f0, #1f2226);
+  --blue: light-dark(#1f5fc4, #8db7f7);
+  --blue-fill: light-dark(#e5edf9, #1d2d47);
+  --sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Literata Variable', Georgia, serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.125rem/1.65 var(--serif); }
+h1, h2, h3, h4 { font-family: var(--sans); line-height: 1.2; text-wrap: balance; }
+a { color: var(--blue); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 8px; background: var(--page); padding: 8px; }
+
+.top, main, .bottom { max-width: 1120px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 48px); }
+.top, .bottom { font: 1rem/1.4 var(--sans); display: flex; flex-wrap: wrap; column-gap: 24px; }
+.top { justify-content: space-between; align-items: baseline; padding-block: 20px; }
+.top nav { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.top a, .bottom a { color: inherit; text-decoration: none; padding-block: 8px; }
+.top a:hover, .bottom a:hover { text-decoration: underline; }
+.top .name { font-weight: 650; }
+.top [aria-current] { color: var(--blue); }
+.bottom { margin-top: 96px; padding-block: 24px 48px; color: var(--soft); }
+
+/* Home, article list, series */
+.intro { padding-block: clamp(40px, 7vw, 80px) clamp(24px, 4vw, 40px); }
+.intro h1 { font-size: clamp(2rem, 5.2vw, 3.25rem); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; word-spacing: .05em; max-width: 19em; margin: 0; }
+.intro p { max-width: 62ch; margin: 20px 0 0; color: var(--soft); }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 32px; padding-block: 24px; border-top: 1px solid var(--line); }
+.list h2, .list h3 { font-size: 1.375rem; font-weight: 620; margin: 0; }
+.list h2 a, .list h3 a { color: inherit; text-decoration: none; }
+.list h2 a:hover, .list h3 a:hover { color: var(--blue); text-decoration: underline; }
+.list div p { margin: 8px 0 0; max-width: 68ch; font-size: 1.0625rem; line-height: 1.55; color: var(--soft); }
+.when { margin: 0; font: .9375rem/1.76 var(--sans); color: var(--soft); }
+.when > * { display: block; }
+
+.group { padding-top: clamp(32px, 5vw, 56px); }
+.group > h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -.012em; margin: 0 0 16px; }
+.group > h2 a { color: inherit; text-decoration: none; }
+.group > h2 a:hover { color: var(--blue); text-decoration: underline; }
+.about { max-width: 68ch; margin: -6px 0 20px; color: var(--soft); }
+.compact li { padding-block: 12px; align-items: baseline; }
+.compact h3 { font-size: 1.1875rem; font-weight: 580; }
+details { border-top: 1px solid var(--line); }
+summary { font: 600 1.0625rem/1.4 var(--sans); color: var(--blue); padding-block: 14px; cursor: pointer; width: fit-content; }
+
+/* Digest archive: a calendar with one row per year */
+.years section { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 16px; padding-block: 8px; }
+.years h3 { font-size: 1.125rem; font-weight: 650; margin: 0; }
+.years ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+.years li { grid-column: var(--from) / span var(--span); }
+.years a { display: grid; place-items: center; min-height: 48px; border-radius: 4px; background: var(--fill); color: var(--ink); font: 500 .9375rem/1.2 var(--sans); text-decoration: none; text-align: center; }
+.years a:hover { background: var(--blue-fill); color: var(--blue); }
+
+/* Article page */
+.reading { display: grid; grid-template-columns: minmax(0, 680px) minmax(0, 240px); justify-content: space-between; gap: 48px; }
+article > header { padding-block: clamp(32px, 6vw, 72px) 36px; }
+article h1 { font-size: clamp(1.875rem, 4.6vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -.018em; word-spacing: .05em; margin: 0; }
+.parent { font: 500 1rem/1.4 var(--sans); margin: 0 0 12px; }
+.summary { font-size: 1.25rem; line-height: 1.5; color: var(--soft); margin: 20px 0 0; }
+.meta { font: .9375rem/1.5 var(--sans); color: var(--soft); margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
+.prose { overflow-wrap: break-word; }
+.prose > * { margin-block: 0 1.2em; }
+.prose h2 { font-size: 1.625rem; font-weight: 660; margin-block: 2em .6em; }
+.prose h3 { font-size: 1.25rem; font-weight: 640; margin-block: 1.7em .5em; }
+.prose h4 { font-size: 1.0625rem; font-weight: 640; margin-block: 1.5em .4em; }
+.prose ul, .prose ol { padding-inline-start: 1.4em; }
+.prose li { margin-block: .4em; }
+.prose img { display: block; height: auto; max-width: 100%; margin-block: 32px; }
+/* Diagrams are drawn for a white page, so they keep one at night. */
+@media (prefers-color-scheme: dark) { .prose img { background: #fff; border-radius: 6px; padding: 8px; } }
+.prose blockquote { margin-inline: 0; padding-inline-start: 20px; border-inline-start: 3px solid var(--line); color: var(--soft); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 2.5em; }
+.prose code { font: .86em/1.5 var(--mono); }
+.prose :not(pre) > code { background: var(--fill); border-radius: 3px; padding: .12em .32em; }
+.prose pre { overflow-x: auto; padding: 18px 20px; border-radius: 6px; background: var(--fill); line-height: 1.55; font-size: 1rem; }
+.astro-code, .astro-code span { color: light-dark(var(--shiki-light), var(--shiki-dark)); }
+.scroll { overflow-x: auto; }
+.prose table { border-collapse: collapse; width: 100%; font: .9375rem/1.45 var(--sans); }
+.prose th, .prose td { text-align: start; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); min-width: 5.5em; }
+.prose th { font-weight: 620; }
+
+.contents { font: .9375rem/1.4 var(--sans); position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; margin-top: clamp(32px, 6vw, 72px); }
+.contents p { margin: 0 0 8px; font-weight: 620; }
+.contents ul { list-style: none; margin: 0; padding: 0; }
+.contents a { display: block; padding-block: 5px; color: var(--soft); text-decoration: none; }
+.contents a:hover { color: var(--blue); }
+
+.turn { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font: 600 1.0625rem/1.35 var(--sans); }
+.turn a { text-decoration: none; }
+.turn a:hover { text-decoration: underline; }
+.turn span { display: block; font-weight: 400; font-size: .9375rem; color: var(--soft); margin-bottom: 4px; }
+.turn .next { grid-column: 2; text-align: end; }
+
+/* Digest issue: each link is a small headline, and its note is upright because a page of italics is hard to read. */
+.digest .prose > h2:first-child { margin-top: 0; }
+.digest .prose p { margin-bottom: .35em; }
+.digest .prose p > a { font: 620 1.125rem/1.4 var(--sans); }
+.digest .prose p:has(> em:only-child) { font-size: 1.0625rem; line-height: 1.6; margin-bottom: 1.7em; }
+.digest .prose p > em:only-child { font-style: normal; }
+
+@media (max-width: 960px) {
+  .reading { grid-template-columns: minmax(0, 680px); justify-content: center; }
+  .contents { display: none; }
+}
+@media (max-width: 720px) {
+  body { font-size: 1.0625rem; }
+  .list li { grid-template-columns: minmax(0, 1fr); }
+  .when { display: flex; gap: 16px; }
+  .compact li { gap: 0; }
+  .years section { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 14px; }
+  .years ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .years li { grid-column: span var(--span); }
+}

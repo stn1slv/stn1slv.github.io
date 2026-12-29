@@ -1,0 +1,41 @@
+---
+import { digestMonths, digestName, digestUrl, type Digest } from '../lib/content';
+
+interface Props {
+  digests: Digest[];
+}
+
+// One row per year. An issue for two months fills both, also when they are in different years.
+const years = new Map<number, { digest: Digest; from: number; to: number }[]>();
+for (const digest of [...Astro.props.digests].reverse()) {
+  for (const { year, month } of digestMonths(digest)) {
+    const row = years.get(year) ?? [];
+    const last = row.at(-1);
+    if (last?.digest === digest) last.to = month;
+    else row.push({ digest, from: month, to: month });
+    years.set(year, row);
+  }
+}
+const rows = [...years].sort(([a], [b]) => b - a);
+const monthName = (month: number) =>
+  new Date(Date.UTC(2026, month - 1, 1)).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }).slice(0, 3);
+---
+
+<div class="years">
+  {
+    rows.map(([year, issues]) => (
+      <section>
+        <h3>{year}</h3>
+        <ul>
+          {issues.map(({ digest, from, to }) => (
+            <li style={`--from:${from};--span:${to - from + 1}`}>
+              <a href={digestUrl(digest)} aria-label={digestName(digest)}>
+                {from === to ? monthName(from) : `${monthName(from)} to ${monthName(to)}`}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>

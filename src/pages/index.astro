@@ -1,0 +1,79 @@
+---
+import DigestCalendar from '../components/DigestCalendar.astro';
+import Page from '../layouts/Page.astro';
+import { articleUrl, digestLinks, digestName, digestUrl, folderOf, getArticles, getDigests, getSeries, monthYear, partTitle, readingMinutes, titleOf } from '../lib/content';
+
+// The groups are the folders of the articles repository: the root, one per series, and the digest.
+const articles = (await getArticles()).filter((article) => !folderOf(article));
+const series = await getSeries();
+const digests = await getDigests();
+const latest = digests.slice(0, 3);
+const older = digests.slice(3);
+const description = 'Articles by Stanislav Deviatov on integration architecture, MCP and AI-assisted development, and the monthly Integration Digest.';
+---
+
+<Page title="Stanislav Deviatov: articles on integration architecture" description={description}>
+  <section class="intro">
+    <h1>Articles on integration architecture, MCP and AI-assisted development</h1>
+  </section>
+
+  <section class="group" id="articles">
+    <h2>Articles</h2>
+    <ul class="list">
+      {
+        articles.map((article) => (
+          <li>
+            <p class="when">
+              <time datetime={article.data.date.toISOString().slice(0, 7)}>{monthYear(article.data.date)}</time>
+              <span>{readingMinutes(article.body)} min</span>
+            </p>
+            <div>
+              <h3><a href={articleUrl(article)}>{titleOf(article)}</a></h3>
+              <p>{article.data.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    series.map((item) => (
+      <section class="group" id={item.folder}>
+        <h2><a href={item.url}>{item.title}</a></h2>
+        <p class="about">{item.intro}</p>
+        <ol class="list compact">
+          {item.parts.map((part, index) => (
+            <li>
+              <p class="when">Part {index + 1}</p>
+              <h3><a href={articleUrl(part)}>{partTitle(part)}</a></h3>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+
+  <section class="group" id="digest">
+    <h2><a href="/digest/">Integration Digest</a></h2>
+    <p class="about">News on API management, iPaaS, ESB, integration frameworks and message brokers.</p>
+    <ul class="list compact">
+      {
+        latest.map((digest) => (
+          <li>
+            <p class="when">{digestLinks(digest)} links</p>
+            <h3><a href={digestUrl(digest)}>{digestName(digest)}</a></h3>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      older.length > 0 && (
+        <details>
+          <summary>Show more: {older.length} earlier issues</summary>
+          <DigestCalendar digests={older} />
+        </details>
+      )
+    }
+  </section>
+</Page>

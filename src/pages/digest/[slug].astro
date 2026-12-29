@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import Reading from '../../layouts/Reading.astro';
+import { digestLinks, digestName, digestUrl, getDigests } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const digests = await getDigests();
+  const link = (index: number) => digests[index] && { href: digestUrl(digests[index]), label: digestName(digests[index]) };
+  return digests.map((digest, index) => ({
+    params: { slug: digestUrl(digest).split('/')[2] },
+    props: { digest, previous: link(index + 1), next: link(index - 1) },
+  }));
+}
+
+const { digest, previous, next } = Astro.props;
+const { Content, headings } = await render(digest);
+---
+
+<Reading
+  title={digestName(digest)}
+  seoTitle={digest.data.title}
+  description={digest.data.description}
+  meta={`${digestLinks(digest)} links`}
+  lang={digest.data.language}
+  headings={headings}
+  publishedAt={digest.data['published-at']}
+  parent={{ href: '/digest/', label: 'Integration Digest' }}
+  previous={previous}
+  next={next}
+  kind="digest"
+>
+  <Content />
+</Reading>
