@@ -2,11 +2,13 @@
 import DigestCalendar from '../components/DigestCalendar.astro';
 import Page from '../layouts/Page.astro';
 import { articleUrl, digestLinks, digestName, digestUrl, folderOf, getArticles, getDigests, getSeries, monthYear, partTitle, readingMinutes, titleOf } from '../lib/content';
+import { getInfographics } from '../lib/infographics.mjs';
 
 // The groups are the folders of the articles repository: the root, one per series, and the digest.
 const articles = (await getArticles()).filter((article) => !folderOf(article));
 const series = await getSeries();
 const digests = await getDigests();
+const infographics = getInfographics();
 const latest = digests.slice(0, 3);
 const older = digests.slice(3);
 const description = 'Articles by Stanislav Deviatov on integration architecture, MCP and AI-assisted development, and the monthly Integration Digest.';
@@ -52,6 +54,27 @@ const description = 'Articles by Stanislav Deviatov on integration architecture,
         </ol>
       </section>
     ))
+  }
+
+  {
+    infographics.length > 0 && (
+      <section class="group" id="infographics">
+        <h2>Infographics</h2>
+        <ul class="list">
+          {infographics.map((item) => (
+            <li>
+              <p class="when">
+                <time datetime={item.date.toISOString().slice(0, 7)}>{monthYear(item.date)}</time>
+              </p>
+              <div>
+                <h3><a href={item.url}>{item.title}</a></h3>
+                <p>{item.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
   }
 
   <section class="group" id="digest">
