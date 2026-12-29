@@ -1,0 +1,15 @@
+---
+import DigestCalendar from '../../components/DigestCalendar.astro';
+import Page from '../../layouts/Page.astro';
+import { getDigests } from '../../lib/content';
+
+const digests = await getDigests();
+---
+
+<Page title="Integration Digest" description="News on API management, iPaaS, ESB, integration frameworks and message brokers, collected by Stanislav Deviatov.">
+  <section class="intro">
+    <h1>Integration Digest</h1>
+    <p>News on API management, iPaaS, ESB, integration frameworks and message brokers. All {digests.length} issues:</p>
+  </section>
+  <DigestCalendar digests={digests} />
+</Page>

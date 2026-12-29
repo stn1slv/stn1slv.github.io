@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stn1slv.github.io/sitemap-index.xml
