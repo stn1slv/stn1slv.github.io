@@ -4,23 +4,25 @@ The code of <https://stn1slv.github.io>. The articles are in [stn1slv/stn1slv](h
 
 ## How it is published
 
-1. A push to `main` in `stn1slv/stn1slv` that changes `articles/` starts the `Deploy site` workflow here.
+1. A push to `main` in `stn1slv/stn1slv` that changes `articles/`, `img/article/` or `infographics/` starts the `Deploy site` workflow here.
 2. The workflow checks out the articles into `content/`, builds the site with [Astro](https://astro.build) and deploys it to GitHub Pages.
 
 If a build fails, the previous version stays online. To publish by hand, run `Deploy site` in the Actions tab.
 
 ## How files become pages
 
-| File in `articles/` | Page |
+| File in `stn1slv/stn1slv` | Page |
 |---|---|
-| `camel-dsl-aug-2026.md` | `/articles/camel-dsl/` |
-| `integration-governance/README.md` | `/articles/integration-governance/` |
-| `integration-governance/01-why-governance-nov-2026.md` | `/articles/integration-governance/01-why-governance/` |
-| `integration-digests/2026.11.md` | `/digest/2026-11/` |
+| `articles/camel-dsl-aug-2026.md` | `/articles/camel-dsl/` |
+| `articles/integration-governance/README.md` | `/articles/integration-governance/` |
+| `articles/integration-governance/01-why-governance-nov-2026.md` | `/articles/integration-governance/01-why-governance/` |
+| `articles/integration-digests/2026.11.md` | `/digest/2026-11/` |
+| `infographics/mcp-version-history.html` | `/infographics/mcp-version-history/` |
 
 - The groups on the home page are the folders. A new folder with a `README.md` becomes a new series: its heading is the title and its first paragraph is the introduction.
 - An article needs `title`, `description` and `date` (`Nov-2026`) in its front matter. A wrong date stops the build.
 - Links to the LinkedIn version of an article lead to its page on this site. The addresses come from `published-at`.
+- An infographic is a complete HTML page and is published as it is. It needs a `<title>` and the meta tags `description` and `date` (`Dec-2026`). A file without them is left out.
 
 ## Run it locally
 
