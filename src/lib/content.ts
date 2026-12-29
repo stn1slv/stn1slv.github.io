@@ -26,6 +26,12 @@ export function partTitle(part: Article) {
   return text[0].toUpperCase() + text.slice(1);
 }
 
+/** "Integration governance, end to end" is "Governance" in the menu, so that the menu fits one line on a phone. */
+export function shortTitle(series: Series) {
+  const text = series.title.split(',')[0].replace(/^Integration /, '');
+  return text[0].toUpperCase() + text.slice(1);
+}
+
 export const articleUrl = (article: Article) => urlOf(article.id);
 export const digestUrl = (digest: Digest) => urlOf(`${DIGEST_DIR}/${digest.id}`);
 export const digestName = (digest: Digest) => digest.data.title.replace(/^Integration Digest for /, '');

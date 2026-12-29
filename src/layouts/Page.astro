@@ -1,9 +1,9 @@
 ---
-import '@fontsource-variable/archivo/index.css';
+import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/literata/opsz.css';
 import '@fontsource-variable/literata/opsz-italic.css';
 import '../styles/site.css';
-import { getSeries } from '../lib/content';
+import { getSeries, shortTitle } from '../lib/content';
 
 interface Props {
   title: string;
@@ -24,6 +24,9 @@ const current = (section: string) => (path.startsWith(section) ? 'true' : undefi
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
@@ -42,7 +45,7 @@ const current = (section: string) => (path.startsWith(section) ? 'true' : undefi
       <a class="name" href="/">Stanislav Deviatov</a>
       <nav aria-label="Main">
         <a href="/#articles">Articles</a>
-        {series.map((item) => <a href={item.url} aria-current={current(item.url)}>{item.title.split(',')[0]}</a>)}
+        {series.map((item) => <a href={item.url} aria-current={current(item.url)}>{shortTitle(item)}</a>)}
         <a href="/#infographics">Infographics</a>
         <a href="/digest/" aria-current={current('/digest/')}>Digest</a>
       </nav>

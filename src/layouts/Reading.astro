@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import Contents from '../components/Contents.astro';
 import Page from './Page.astro';
 
 interface Link {
@@ -17,21 +18,38 @@ interface Props {
   headings: MarkdownHeading[];
   publishedAt?: string;
   parent?: Link;
+  /** All parts of the series, and the position of this one. */
+  parts?: Link[];
+  position?: number;
   previous?: Link;
   next?: Link;
   kind?: string;
 }
 
-const { title, seoTitle, description, summary, meta, lang, headings, publishedAt, parent, previous, next, kind } = Astro.props;
-const contents = headings.filter((heading) => heading.depth === 2);
+const { title, seoTitle, description, summary, meta, lang, headings, publishedAt, parent, parts, position, previous, next, kind } = Astro.props;
+// Some articles use ### for their sections, so take the highest level that has more than one heading.
+const contents = [2, 3, 4].map((depth) => headings.filter((heading) => heading.depth === depth)).find((level) => level.length > 1);
 const place = publishedAt?.includes('linkedin.com') ? 'LinkedIn' : 'WeAreCommunity';
 ---
 
 <Page title={seoTitle ?? title} description={description} lang={lang} type="article">
-  <div class="reading">
+  <div class:list={['reading', parts && 'series']}>
     <article class={kind}>
       <header>
         {parent && <p class="parent"><a href={parent.href}>{parent.label}</a></p>}
+        {
+          parts && (
+            <nav class="track" aria-label="Parts of the series">
+              <ol>
+                {parts.map((part, index) => (
+                  <li>
+                    <a href={part.href} title={part.label} aria-label={`Part ${index + 1}: ${part.label}`} aria-current={index === position ? 'page' : undefined} />
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
         <h1>{title}</h1>
         {summary && <p class="summary">{summary}</p>}
         <p class="meta">
@@ -49,15 +67,6 @@ const place = publishedAt?.includes('linkedin.com') ? 'LinkedIn' : 'WeAreCommuni
         )
       }
     </article>
-    {
-      contents.length > 1 && (
-        <nav class="contents" aria-label="On this page">
-          <p>On this page</p>
-          <ul>
-            {contents.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
-          </ul>
-        </nav>
-      )
-    }
+    {contents && <Contents headings={contents} />}
   </div>
 </Page>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  routes: { href: string; name: string; note: string; color: string }[];
+}
+
+// The lines arrive together from the left edge and each one leads to its group.
+const { routes } = Astro.props;
+const row = 64;
+const height = routes.length * row;
+const line = (index: number) => {
+  const start = height / 2 + (index - (routes.length - 1) / 2) * 8;
+  const end = row * (index + 0.5);
+  return `M0 ${start}H30C62 ${start} 62 ${end} 94 ${end}H100`;
+};
+---
+
+<nav class="routes" aria-label="Groups on this page">
+  <svg viewBox={`0 0 100 ${height}`} height={height} preserveAspectRatio="none" aria-hidden="true">
+    {routes.map((route, index) => <path d={line(index)} style={`stroke:var(${route.color})`} />)}
+  </svg>
+  <ul>
+    {
+      routes.map((route) => (
+        <li style={`--c:var(${route.color})`}>
+          <a href={route.href}>
+            <b>{route.name}</b>
+            <span>{route.note}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
