@@ -37,3 +37,7 @@ To use another copy of the articles, set `CONTENT_DIR`.
 ## Text that looks like code
 
 Words such as `<foreach>` or `<UUID>` and expressions such as `${{ secrets.TOKEN }}` need no escaping in the articles: the build prints them as they are. The exception is a real HTML tag name, such as `<table>` or `<source>`. Put it in backticks. `npm test` checks these rules.
+
+## Security overrides
+
+`svgo` 4.1.0, which comes with Astro, asks for versions of `css-select` and `css-what` with known vulnerabilities. The `overrides` in `package.json` replace them, and `domutils`, with fixed versions. Remove the overrides when a new `svgo` no longer needs them: `npm audit` must still find no vulnerabilities.
