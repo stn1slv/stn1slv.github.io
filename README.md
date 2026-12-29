@@ -31,3 +31,7 @@ npm run dev
 ```
 
 To use another copy of the articles, set `CONTENT_DIR`.
+
+## Text that looks like code
+
+Words such as `<foreach>` or `<UUID>` and expressions such as `${{ secrets.TOKEN }}` need no escaping in the articles: the build prints them as they are. The exception is a real HTML tag name, such as `<table>` or `<source>`. Put it in backticks. `npm test` checks these rules.

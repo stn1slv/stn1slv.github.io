@@ -43,11 +43,17 @@ export const pageHeadings = defineMdastPlugin({
 const HTML_TAGS =
   /^<(!--|\/?(a|audio|b|blockquote|br|code|details|div|em|figcaption|figure|hr|i|iframe|img|kbd|li|mark|ol|p|picture|pre|s|small|source|span|strong|sub|summary|sup|table|tbody|td|th|thead|tr|u|ul|video)[\s/>])/i;
 
-/** `<foreach>` or `<UUID>` in a sentence is text. As an unknown HTML tag, the browser would hide it. */
+/**
+ * `<foreach>` or `<UUID>` in a sentence is text. As an unknown HTML tag, the browser would hide it.
+ * Code and `{{ }}` need nothing here: they are printed as they are.
+ */
 export const unknownTags = defineMdastPlugin({
   name: 'unknown-tags',
   html(node, ctx) {
-    if (!HTML_TAGS.test(node.value)) ctx.replaceNode(node, { type: 'text', value: node.value });
+    if (HTML_TAGS.test(node.value)) return;
+    const text = { type: 'text', value: node.value };
+    const isBlock = ['root', 'blockquote', 'listItem'].includes(ctx.parent(node)?.type);
+    ctx.replaceNode(node, isBlock ? { type: 'paragraph', children: [text] } : text);
   },
 });
 
